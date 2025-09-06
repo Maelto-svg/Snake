@@ -64,7 +64,7 @@ def check_losing(snake:Snake)->bool:
     return False
 
 def check_winning(snake:Snake)->bool:
-    return len(snake.segments) == 8
+    return len(snake.segments) == 64
 
 pygame.init()
 
@@ -109,7 +109,7 @@ while running:
         if is_eating(snake, apple):
             snake.add_new_segment()
             if check_winning(snake):
-                print("you win")
+                print("you won")
                 break
             apple = get_new_apple(snake)
         timer = 0
