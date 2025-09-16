@@ -1,5 +1,6 @@
 import pygame
 import numpy as np
+from snake import Snake
 
 UP = -1
 DOWN = 1
@@ -8,27 +9,6 @@ RIGHT = -2
 
 SNAKE_TICK_SLEEP = 1000
 
-class Snake:
-    def __init__(self, x:int, y:int, direction:int, canvas:pygame.Surface):
-        self.segments = [(x,y)]
-        self.direction = direction
-        self.canvas = canvas
-        self.previous = [(x,y)]
-    
-    def draw(self)->None:
-        for x, y in self.segments:
-            pygame.draw.rect(self.canvas, "green", (64*x+1, 64*y+1, 63,63))
-
-    def add_new_segment(self)->None:
-        self.segments.append(self.previous)
-
-    def move(self)->None:
-        head = self.segments[0]
-        self.previous = self.segments.pop()
-        self.segments.insert(0, (head[0]+(self.direction%2-1)*self.direction/2, head[1]+(self.direction%2)*self.direction))
-   
-    def change_dir(self, new_dir)->None:
-        self.direction = new_dir if new_dir + self.direction else self.direction
 
 def reset_canvas(canvas:pygame.Surface)->None:
     canvas.fill("white")
@@ -114,6 +94,8 @@ while running:
             apple = get_new_apple(snake)
         timer = 0
     apple = pygame.draw.rect(canvas, "red", apple)
+    if timer%20<10:
+        pygame.draw.rect(canvas, "blue", apple)
     snake.draw()
 
     timer += 1
